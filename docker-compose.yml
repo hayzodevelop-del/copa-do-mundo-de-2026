@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  world-cup-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: world-cup-ai-predictor:latest
+    container_name: world_cup_predictor
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    restart: always
+
+  # Reference PostgreSQL DB as requested in the blueprints
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: world_cup_db
+    environment:
+      - POSTGRES_DB=worldcup2026
+      - POSTGRES_USER=predictor_admin
+      - POSTGRES_PASSWORD=secure_model_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+volumes:
+  pgdata:

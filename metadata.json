@@ -1,0 +1,8 @@
+{
+  "name": "World Cup 2026 AI Predictor",
+  "description": "Plataforma avançada de simulação de Monte Carlo, análise de dados e previsões baseadas em IA para a Copa do Mundo FIFA de 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
